@@ -82,13 +82,11 @@ mockDropTarget id =
 Equivalent to `DnD.init` but named for test clarity.
 
     mockState
-    -- { operation = NotDragging, announcement = "" }
+    -- same as DnD.init
 -}
 mockState : State id
 mockState =
-    { operation = NotDragging
-    , announcement = ""
-    }
+    DnD.init
 
 
 {-| Create a state where the given id is actively being dragged.
@@ -109,6 +107,8 @@ mockDraggingState id =
             , over = Nothing
             }
     , announcement = ""
+    , dropAnim = Nothing
+    , liftProg = 0.0
     }
 
 

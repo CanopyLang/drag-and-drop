@@ -1,4 +1,4 @@
-# canopy/drag-and-drop — TODO
+# canopy/dnd — TODO
 
 ## Status: Production Ready (v1.0.0)
 

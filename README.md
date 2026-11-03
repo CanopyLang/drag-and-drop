@@ -1,4 +1,4 @@
-# canopy/drag-and-drop
+# canopy/dnd
 
 Accessible drag-and-drop for Canopy applications. Covers sortable lists, Kanban boards, tree reordering, multi-select drag, and file drop — all with keyboard accessibility and reduced-motion support built in.
 
@@ -17,7 +17,7 @@ Accessible drag-and-drop for Canopy applications. Covers sortable lists, Kanban 
 ## Installation
 
 ```
-canopy install canopy/drag-and-drop
+canopy install canopy/dnd
 ```
 
 ## Quick Start
@@ -330,6 +330,19 @@ type alias Delta =
 Every draggable element receives `tabindex="0"` and the appropriate `aria-grabbed` / `aria-dropeffect` attributes. When an element is focused, the user can initiate drag with Space, move through drop targets with the arrow keys, confirm with Enter, and cancel with Escape.
 
 Wire `DnD.Announcements.subscriptions` into your application to provide live region feedback at each step. Without announcements, keyboard drag is functional but silent for screen reader users.
+
+## Changelog
+
+### Unreleased
+- Repository directory renamed from `drag-and-drop/` to `dnd/` so the directory
+  matches the package name `canopy/dnd`. The package name, modules and API are
+  unchanged. Migration: if you referenced the old path (local links under
+  `~/.canopy/packages`, scripts, `source-directories`), point them at `dnd/`.
+  This README previously documented `canopy install canopy/drag-and-drop`; the
+  correct name has always been `canopy/dnd`.
+- Fix: `DnD.Testing.mockState` and `mockDraggingState` built a `DnD.State`
+  record without the `dropAnim` / `liftProg` fields, so the package did not
+  type-check. `mockState` is now `DnD.init`. No API change.
 
 ## License
 
