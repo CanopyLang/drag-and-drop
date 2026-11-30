@@ -286,6 +286,13 @@ containerStylesForLayout layout =
             , Css.position Value.relative
             ]
 
+        Mixed ->
+            [ Css.display Value.flex_
+            , Css.flexDirection Value.row
+            , Css.flexWrap Value.wrap
+            , Css.position Value.relative
+            ]
+
 
 {-| Compute CSS styles for a sortable item based on its visual state. -}
 sortableItemStyles : SortableViewConfig id msg -> SortableItemState -> State id -> List Style
@@ -362,16 +369,22 @@ viewLineIndicator lineConfig layout direction =
                 ]
                 []
 
+        Mixed ->
+            viewLineIndicator lineConfig Horizontal direction
+
 
 {-| Compute margin for a line indicator based on layout and direction. -}
 lineIndicatorMargin : Layout -> Direction -> Style
-lineIndicatorMargin layout _ =
+lineIndicatorMargin layout direction =
     case layout of
         Vertical ->
             Css.margin2 (Value.px 2) Value.zero
 
         Horizontal ->
             Css.margin2 Value.zero (Value.px 2)
+
+        Mixed ->
+            lineIndicatorMargin Horizontal direction
 
 
 {-| Render a gap-style insertion indicator. -}
@@ -395,6 +408,9 @@ viewGapIndicator gapConfig layout =
                     ]
                 ]
                 []
+
+        Mixed ->
+            viewGapIndicator gapConfig Horizontal
 
 
 {-| Extract the bounding rect of the currently dragged item, or a zero rect

@@ -256,7 +256,6 @@ eventConstructionTests =
         [ test "onPointerDown constructs without error" <|
             \() ->
                 let
-                    _ : Attribute TestMsg
                     _ =
                         onPointerDown DndMsg toDragItem "card-1"
                 in
@@ -264,7 +263,6 @@ eventConstructionTests =
         , test "onPointerDown with different id" <|
             \() ->
                 let
-                    _ : Attribute TestMsg
                     _ =
                         onPointerDown DndMsg toDragItem "item-xyz"
                 in
@@ -272,7 +270,6 @@ eventConstructionTests =
         , test "onPointerMove constructs without error" <|
             \() ->
                 let
-                    _ : Attribute TestMsg
                     _ =
                         onPointerMove DndMsg
                 in
@@ -280,7 +277,6 @@ eventConstructionTests =
         , test "onPointerUp constructs without error" <|
             \() ->
                 let
-                    _ : Attribute TestMsg
                     _ =
                         onPointerUp DndMsg
                 in
@@ -288,7 +284,6 @@ eventConstructionTests =
         , test "onKeyboardDrag constructs without error" <|
             \() ->
                 let
-                    _ : Attribute TestMsg
                     _ =
                         onKeyboardDrag DndMsg
                 in
@@ -296,7 +291,6 @@ eventConstructionTests =
         , test "onTouchStart constructs without error" <|
             \() ->
                 let
-                    _ : Attribute TestMsg
                     _ =
                         onTouchStart DndMsg toDragItem "card-2"
                 in

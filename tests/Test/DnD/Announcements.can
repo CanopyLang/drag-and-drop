@@ -81,10 +81,16 @@ constructorTests =
 
                     None ->
                         Expect.fail "Expected Default"
+
+                    Translated _ ->
+                        Expect.fail "Expected Default"
         , test "none creates None" <|
             \() ->
                 case none of
                     Default ->
+                        Expect.fail "Expected None"
+
+                    Translated _ ->
                         Expect.fail "Expected None"
 
                     None ->

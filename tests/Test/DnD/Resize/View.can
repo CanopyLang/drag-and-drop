@@ -83,7 +83,6 @@ handleStyleVariantTests =
         [ test "Dots variant exists" <|
             \() ->
                 let
-                    _ : HandleStyle
                     _ =
                         Dots
                 in
@@ -91,7 +90,6 @@ handleStyleVariantTests =
         , test "Squares variant exists" <|
             \() ->
                 let
-                    _ : HandleStyle
                     _ =
                         Squares
                 in
@@ -99,7 +97,6 @@ handleStyleVariantTests =
         , test "Lines variant exists" <|
             \() ->
                 let
-                    _ : HandleStyle
                     _ =
                         Lines
                 in
